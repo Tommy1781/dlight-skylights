@@ -310,7 +310,7 @@ h1,h2,h3{margin:0 0 18px;color:var(--navy);line-height:1.1}h1{font-size:clamp(46
 <p>Call Juan or send an email to discuss your skylight, Sun Tunnel, repair or replacement project.</p>
 <p><span class="gold">Juan:</span><br/><a href="tel:+13609752919"><strong style="font-size:28px">360-975-2919</strong></a></p>
 <p><span class="gold">Office — Elen:</span><br/><a href="tel:+13606074291">360-607-4291</a></p>
-<p><span class="gold">Email:</span><br/><a href="mailto:info@dlightskylights.com">info@dlightskylights.com</a></p>
+<p><span class="gold">Email:</span><br/><a class="copy-email" data-email="info@dlightskylights.com" href="mailto:info@dlightskylights.com" title="Copy email address">info@dlightskylights.com</a></p>
 <p><span class="gold">Website:</span><br/><a href="https://dlightskylights.com/">dlightskylights.com</a></p><p><span class="gold">Hours:</span><br/>Monday–Friday, 8:00 AM–5:00 PM</p>
 </div>
 <form action="https://formspree.io/f/mnpndare" class="form" id="estimateForm" method="POST">
@@ -334,7 +334,7 @@ h1,h2,h3{margin:0 0 18px;color:var(--navy);line-height:1.1}h1{font-size:clamp(46
 <div class="container">
 <div class="footer-grid">
 <div><h3>DLight Skylights LLC</h3><p>Family-owned skylight &amp; Sun Tunnel installation, replacement and repair. Based in Vancouver, WA, serving the Portland metro area.</p></div>
-<div><h3>Contact</h3><p><a href="tel:+13609752919">360-975-2919</a><br/><a href="mailto:info@dlightskylights.com">info@dlightskylights.com</a><br/><a href="https://dlightskylights.com/">dlightskylights.com</a></p></div>
+<div><h3>Contact</h3><p><a href="tel:+13609752919">360-975-2919</a><br/><a class="copy-email" data-email="info@dlightskylights.com" href="mailto:info@dlightskylights.com" title="Copy email address">info@dlightskylights.com</a><br/><a href="https://dlightskylights.com/">dlightskylights.com</a></p></div>
 <div><h3>Credentials</h3><p>Licensed · Bonded · Insured<br/>Oregon CCB #255070<br/>Family Owned</p></div>
 </div>
 <div class="footer-bottom">© 2026 DLight Skylights LLC. All Rights Reserved. · Find DLight Skylights on Facebook, Instagram, Angi, HomeAdvisor and BBB.</div>
@@ -456,5 +456,36 @@ document.getElementById('estimateForm')?.addEventListener('submit',async e=>{
     button.textContent=es?'Enviar solicitud de cotización':'Send Estimate Request';
   }
 });
+
+document.querySelectorAll('.copy-email').forEach(link=>{
+  link.addEventListener('click',async e=>{
+    e.preventDefault();
+    const email=link.dataset.email || link.textContent.trim();
+    try{
+      await navigator.clipboard.writeText(email);
+      const es=window.currentLanguage==='es';
+      const toast=document.createElement('div');
+      toast.textContent=es?'Dirección de correo copiada.':'Email address copied.';
+      Object.assign(toast.style,{
+        position:'fixed',
+        left:'50%',
+        bottom:'28px',
+        transform:'translateX(-50%)',
+        background:'#062f52',
+        color:'#fff',
+        padding:'11px 18px',
+        borderRadius:'10px',
+        fontWeight:'800',
+        zIndex:'2000',
+        boxShadow:'0 8px 24px rgba(0,0,0,.22)'
+      });
+      document.body.appendChild(toast);
+      setTimeout(()=>toast.remove(),2200);
+    }catch(error){
+      window.location.href='mailto:'+email;
+    }
+  });
+});
+
 </script></body>
 </html>
